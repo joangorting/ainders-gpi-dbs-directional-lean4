@@ -1,0 +1,467 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "DystoniaDBS: Certified Robust Directional GPi-DBS Current Steering in Lean 4"
+  description: >-
+    Self-contained Lean 4.36.0 and Mathlib v4.36.0 formalization by Anders
+    Houlberg of eight theorems for a pre-clinical computational neuromodulation
+    benchmark modeling 8-contact directional internal globus pallidus (GPi)
+    deep brain stimulation (DBS) current steering under an idealized
+    quasi-static linear-superposition, truncated K=2 trigonometric-harmonic
+    electric-field surrogate. Two general mathematical theorems establish:
+    (1) stereographic half-angle identities for first and second harmonics at
+    phi = 2 arctan s, the bound |phi| <= pi/9 => |tan(phi/2)| <= 9/50, quartic
+    rational field-component evaluation over (1 + s^2)^2, univariate Bernstein
+    basis nonnegativity and partition of unity, and degree-8 power-to-Bernstein
+    positivity on [-9/50, 9/50]; and (2) soundness of dimension-generic
+    non-convex quadratically constrained quadratic program (QCQP) weak-duality
+    upper-bound and infeasibility certificates (assuming nonnegative
+    multipliers and a positive-semidefinite dual matrix; no converse or strong
+    duality is formalized) together with a 3D Cauchy-Schwarz conditional
+    norm-perturbation transfer lemma. Six benchmark theorems operate on the
+    quantized integer K=2 harmonic and static lead-field arrays embedded in
+    Challenge.lean and DystoniaDBS/Data.lean (D_COEFF = 100, D_U = 100).
+    Externally in Python, electrode dimensions (netstim/neurodevices Medtronic
+    SenSight B33005: R = 0.68 mm, L = 1.5 mm, 90-degree segments), Gabriel
+    10 kHz tissue conductivities (OSS-DBSv2), 1 mm MNI Right GPi and Right IC
+    voxel masks (MASSP 2.0 and JHU ICBM-DTI-81), and MNI dystonia sweet-spot
+    coordinates plus 150 V/m activation reference (Horn et al., PNAS 2022)
+    supply the anatomical/device geometry for a body-fitted 3D heterogeneous
+    Laplace FVM solver (third-party atlas binaries and CC BY-NC-ND articles are
+    not redistributed), whereas surgical placements P1 and P4 (-2.6 mm shift),
+    the four synthetic ventral optic-tract boundary probes (indices 10..13),
+    the 10 selected IC probe voxels (indices 0..9) and 12 target voxels (6
+    cervical + 6 generalized), the unlabeled-background white-matter default,
+    the K=2 harmonic truncation, quantization scales, 120 us pulse width,
+    per-contact current-box caps (8 mA rings, 4 mA segments), 145/150 V/m
+    field-magnitude caps, fixed 30 uC/cm^2/phase surface-averaged
+    charge-density proxy, and quantized current vectors are benchmark-stipulated
+    parameters. Within this idealized surrogate: (3) idealized cylindrical
+    contact-area lower bounds from Mathlib pi (> 0.06408 cm^2 rings, > 0.01602
+    cm^2 segments) prove that FeasibleHardware implies the fixed 30
+    uC/cm^2/phase surface-averaged benchmark charge-density proxy ShannonSafe
+    at 120 us (not the charge-dependent Shannon relation log D = k - log Q),
+    plus hardware feasibility and monopolar case return-current balance
+    (41/100, 99/100, 96/100 mA) for uRobCerv, uRobGen, and uRobSeg; (4)-(6)
+    exact integer-scaled degree-8 Bernstein certificates prove that for all
+    |phi| <= pi/9, uRobCerv, uRobGen, and uRobSeg keep all 14 discrete
+    harmonic-model OAR probe squared fields <= 145^2 (V/m)^2 (with conditional
+    5 V/m total-discrepancy transfer to 150^2 (V/m)^2) while maintaining
+    mean squared target fields >= 310^2, 744^2, and 537^2 (V/m)^2, contrasted
+    with uNomSeg (feasible at phi = 0 under the 150 V/m cap yet exceeding
+    286^2 (V/m)^2 at OAR probe index 3 at phi = -2 arctan(176/1000) in
+    [-pi/9, pi/9]); (7) scaled integer Cholesky-plus-diagonal-dominance dual
+    certificates at phi = 0 on P1 prove universal upper-bound ceilings on mean
+    squared target fields over all feasible nominal omnidirectional vectors
+    (<= 28233, 40365, and 33277.5 (V/m)^2, i.e., spatial RMS <= 168.03,
+    200.92, and 182.43 V/m)—strictly below the robust directional vectors at
+    every |phi| <= pi/9—and over all feasible nominal directional vectors
+    (<= 300264.0352, 1401895.8376, and 793143.2264 (V/m)^2, i.e., RMS <=
+    547.97, 1184.02, and 890.59 V/m; upper bounds only, attainment and global
+    optimality are not proved in Lean despite the legacy identifier
+    global_optimality_and_strict_directional_separation); and (8) an 8x8 scaled
+    integer Cholesky-plus-diagonal-dominance dual certificate on P4 proves
+    every FeasibleP4 150 vector has 12-voxel mean squared target field
+    <= 1390.5 (V/m)^2 (RMS <= 37.29 V/m), excluding 38^2 and 150^2 (V/m)^2.
+    Strictly a pre-clinical mathematical benchmark using idealized proxy bounds;
+    not a medical device, clinical programming prescription, or biological
+    safety guarantee. Zero sorry in Solution, zero native_decide, zero Float,
+    and standard axioms only [propext, Quot.sound, Classical.choice].
+  authors:
+    - "Anders Houlberg"
+  license: "MIT"
+  responsible_maintainers:
+    - "Anders Houlberg"
+
+classification:
+  arxiv:
+    - "cs.LO"
+    - "math.OC"
+    - "q-bio.NC"
+  msc2020:
+    - "68V20"
+    - "90C22"
+    - "92C50"
+
+sources:
+  - title: "Certified Robust Directional GPi-DBS Current Steering for Segmental and Cervical Dystonia: Exact SDP Global Ceilings, Continuous-Rotation Bernstein Safety Envelopes, and Machine-Checked Pure Lean v4.36.0 Verification on an Open Public Lead-Field Benchmark"
+    authors:
+      - "Anders Houlberg"
+    id: "dyt1-gpi-dbs-directional-lean4-v1"
+    type: "original-proof"
+    location: "https://github.com/joangorting/ainders-gpi-dbs-directional-lean4"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: >-
+      Original formalization first presented in this repository alongside the
+      author's companion v1.0.0 technical paper (dyt1_gpi_dbs_directional_lean4.pdf),
+      distributed in the v1.0.0 release archive; relationship is set to "other"
+      per Palomar original-proof metadata rules because the formalization and
+      companion paper co-originate the eight theorems in Challenge.lean and Solution.lean.
+  - title: "Optimal deep brain stimulation sites and networks for cervical vs. generalized dystonia"
+    authors:
+      - "Andreas Horn"
+      - "Martin M. Reich"
+      - "Siobhan Ewert"
+      - "Ningfei Li"
+      - "Bassam Al-Fatly"
+      - "Andrea A. Kühn"
+    id: "doi:10.1073/pnas.2114985119"
+    type: "paper"
+    location: "PNAS 119(14), e2114985119 (2022); PMID:35357970; CC BY-NC-ND 4.0"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Source of the MNI cervical and generalized GPi dystonia sweet-spot
+      coordinates and 150 V/m electric-field activation proxy reference used to
+      construct the external lead-field benchmark (article XML is not
+      redistributed).
+  - title: "Multi-contrast anatomical subcortical structures parcellation (MASSP 2.0)"
+    authors:
+      - "Pierre-Louis Bazin"
+      - "Anneke Alkemade"
+      - "Steven Miletic"
+      - "Birte U. Forstmann"
+    id: "doi:10.7554/eLife.59430"
+    type: "dataset"
+    location: "TemplateFlow MNI152NLin2009cAsym 1 mm parcellation (CC-BY-4.0)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Source of 3D Right GPi and Right Internal Capsule voxel masks used
+      externally to generate the quantized lead-field tensors (atlas NIfTI
+      files are cited by URL/SHA-256 and not redistributed).
+  - title: "Stereotaxic white matter atlas based on diffusion tensor imaging in an ICBM template (JHU ICBM-DTI-81)"
+    authors:
+      - "Susumu Mori"
+      - "Kenichi Oishi"
+      - "Hangyi Jiang"
+    id: "doi:10.1016/j.neuroimage.2007.12.035"
+    type: "dataset"
+    location: "NeuroImage 40(2), 570-582 (2008)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Source of 1 mm MNI Posterior Limb of Internal Capsule and Cerebral
+      Peduncle masks used externally for OAR probe selection (atlas NIfTI
+      files are not redistributed).
+  - title: "netstim/neurodevices (Medtronic SenSight B33005 & Boston Scientific Vercise Directed specifications)"
+    authors:
+      - "Network Stimulation Laboratory"
+    id: "https://github.com/netstim/neurodevices"
+    type: "other"
+    location: "BSD-3-Clause lead specification TOML files (medtronic_b33005.toml, boston_vercise_directed.toml)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Nominal 8-contact 1-3-3-1 directional electrode dimensions used in
+      external FVM geometry and in the idealized cylindrical contact-area
+      expressions in DystoniaDBS/Defs.lean.
+  - title: "OSS-DBS v2: Open-source simulation platform for deep brain stimulation"
+    authors:
+      - "Konstantin Butenko"
+      - "Julius Zimmermann"
+      - "Jan Philipp Payonk"
+      - "Ursula van Rienen"
+    id: "doi:10.1371/journal.pcbi.1008023"
+    type: "other"
+    location: "SFB-ELAINE/OSS-DBSv2 (ossdbs/dielectric_model/constant.py)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Source of Gabriel 10 kHz gray matter, white matter, and CSF tissue
+      conductivities used in the external Python 3D FVM Laplace solver.
+  - title: "A model of safe levels for electrical stimulation"
+    authors:
+      - "Robert V. Shannon"
+    id: "doi:10.1109/10.126616"
+    type: "paper"
+    location: "IEEE Trans. Biomed. Eng. 39(4), 424-426 (1992)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Historical stimulation-safety background. Note that ShannonSafe in
+      DystoniaDBS/Defs.lean checks the benchmark-stipulated fixed
+      30 uC/cm^2/phase surface-averaged cylindrical contact charge-density
+      proxy at 120 us, not the charge-dependent Shannon relation
+      log D = k - log Q.
+  - title: "The Bernstein polynomial basis: A centennial retrospective"
+    authors:
+      - "Rida T. Farouki"
+    id: "doi:10.1016/j.cagd.2012.03.001"
+    type: "paper"
+    location: "Computer Aided Geometric Design 29(6), 379-419 (2012)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Classical background for univariate Bernstein nonnegativity, partition of
+      unity, and power-to-Bernstein basis conversion specialized to degree 8 on
+      [-9/50, 9/50] in DystoniaDBS/Bernstein.lean.
+
+related_formalizations: []
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Claude Code"
+      models:
+        - "claude-opus-5-6"
+      tool_setup: >-
+        AI-agent-assisted authoring of Lean 4.36.0 modules and proofs, plus
+        three pre-submission read-only blind hostile audits culminating in RC3
+        sign-off (0 blockers, 0 major findings). Independently checked by lake,
+        leanchecker --fresh, leanexport, nanoda_bin, con-ron --verified, and
+        Lake Comparator.
+    - method: "agent"
+      framework: "Independent cross-family automated audit CLI"
+      models:
+        - "gpt-6.3 (high-effort read-only audit)"
+      tool_setup: >-
+        Two independent cross-family read-only pre-submission hostile blind
+        audits, culminating in RC4 sign-off (0 blockers, 0 major findings;
+        independently replaying all 405/405 Bernstein coefficients, 7/7 SDP
+        dual margins, 29 PDE solves, leanchecker, nanoda_bin, and con-ron).
+    - method: "other"
+      framework: "Python 3D FVM PDE, SDP, and Bernstein synthesis scripts"
+      tool_setup: >-
+        Untrusted Python scripts solve the body-fitted 3D heterogeneous Laplace
+        FVM PDE, synthesize quantized current vectors and scaled integer
+        Cholesky SDP dual factors, and emit DystoniaDBS/Data.lean. The Lean
+        kernel checks every polynomial, scaled Cholesky-plus-diagonal-dominance,
+        and arithmetic certificate end-to-end.
+  notes: >-
+    Directed, supervised, and maintained by Anders Houlberg, Ainders Math Lab,
+    Copenhagen (ORCID: 0009-0001-5943-3957; this author oversight is not an
+    independent external human peer review). All 20 Lean source files use
+    Lean 4.36.0 module headers with zero sorry in Solution, zero native_decide,
+    zero Float, and standard axioms only [propext, Quot.sound, Classical.choice].
+
+status:
+  scope: >-
+    Proves the eight theorems stated in Challenge.lean over R: two general
+    engines (stereographic/Bernstein positivity and soundness of non-convex
+    QCQP weak-duality upper-bound/infeasibility certificates plus 3D
+    norm-perturbation transfer) and six benchmark theorems over idealized
+    cylindrical contact geometry and the hardcoded integer-quantized K=2
+    harmonic and static lead-field arrays in Data.lean (14 discrete OAR probe
+    indices and 12 target voxel indices). Strictly a pre-clinical mathematical
+    benchmark using idealized proxy bounds: it does not solve the 3D FVM PDE
+    inside Lean, does not model nonlinear axonal cable dynamics or edge current
+    concentration, does not prove strong duality or attainment of upper-bound
+    ceilings, and is not a medical device, clinical programming prescription,
+    or biological safety guarantee. The only sorry placeholders are the eight
+    theorem bodies in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "DystoniaDBS.stereographic_harmonic_and_bernstein_engine"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "DystoniaDBS.sdp_dual_and_perturbation_engine"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "DystoniaDBS.shannon_charge_density_and_hardware_safety"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "DystoniaDBS.cervical_gpi_continuous_rotation_certified"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "DystoniaDBS.generalized_gpi_continuous_rotation_certified"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "DystoniaDBS.segmental_joint_continuous_rotation_certified"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "DystoniaDBS.global_optimality_and_strict_directional_separation"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "DystoniaDBS.malpositioned_lead_infeasibility_certified"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+
+verification:
+  lean_version: "4.36.0"
+  mathlib_rev: "v4.36.0"
+  comparator_used: true
+  external_kernels:
+    - "leanchecker"
+    - "nanoda_bin"
+    - "con-ron"
+  main_results:
+    - declaration: "DystoniaDBS.stereographic_harmonic_and_bernstein_engine"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "DystoniaDBS.sdp_dual_and_perturbation_engine"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "DystoniaDBS.shannon_charge_density_and_hardware_safety"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "DystoniaDBS.cervical_gpi_continuous_rotation_certified"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "DystoniaDBS.generalized_gpi_continuous_rotation_certified"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "DystoniaDBS.segmental_joint_continuous_rotation_certified"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "DystoniaDBS.global_optimality_and_strict_directional_separation"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "DystoniaDBS.malpositioned_lead_infeasibility_certified"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    All lead-field arrays and definitions in DystoniaDBS/Data.lean and
+    DystoniaDBS/Defs.lean mirror Challenge.lean; Comparator mechanically
+    verifies agreement of the eight selected theorem statements (and permitted
+    axioms) between isolated Challenge.lean and Solution.lean builds rather
+    than checking textual file identity. External data-extraction,
+    benchmark-stipulation, and modeling boundaries: (1) Upstream-extracted vs.
+    benchmark-stipulated inputs: public sources supply electrode dimensions
+    (netstim/neurodevices Medtronic SenSight B33005), 10 kHz tissue
+    conductivities (OSS-DBSv2), 1 mm MNI R-GPi/R-IC voxel masks (MASSP 2.0 and
+    JHU ICBM-DTI-81), and MNI sweet-spot coordinates plus 150 V/m activation
+    reference (Horn et al., PNAS 2022). By contrast, placements P1 and P4
+    (-2.6 mm medial-posterior shift), the four synthetic ventral optic-tract
+    boundary probes (indices 10..13, because neither MASSP 2.0 nor JHU labels
+    the optic tract), the 10 selected IC probe voxels (indices 0..9) and 12
+    target voxels (6 cervical + 6 generalized), the unlabeled-background WM
+    conductivity default, the K=2 harmonic truncation, quantization scales
+    (D_COEFF = 100, D_U = 100), 120 us pulse width, per-contact current-box
+    caps (8 mA rings, 4 mA segments), 145/150 V/m field-magnitude proxy caps,
+    fixed 30 uC/cm^2/phase surface-averaged charge-density proxy, and quantized
+    current vectors are benchmark-stipulated parameters. Challenge.lean does
+    not parse atlas NIfTI/TOML files or carry anatomical string labels; probe
+    and voxel names in prose refer to the fixed Fin 14 OAR, Fin 12 target, and
+    Fin 8 contact index mapping. (2) Idealized physics and proxy limits:
+    ShannonSafe checks the fixed 30 uC/cm^2/phase surface-averaged cylindrical
+    contact proxy at 120 us (neglecting edge current concentration, waveform
+    effects, and the charge-dependent Shannon relation log D = k - log Q);
+    target objectives are mean squared electric-field magnitudes in (V/m)^2
+    (derived decimal RMS figures in prose are square-root summaries) rather
+    than nonlinear axonal cable activation; none of these benchmark proxies
+    constitutes clinical programming advice or a biological safety guarantee.
+    (3) External PDE vs. in-Lean harmonic surrogate: the 3D heterogeneous FVM
+    Laplace solve and K=2 harmonic fit run externally in Python outside Lean
+    (audited off-chain by check_dataset_fidelity.py). Lean proves only a
+    conditional 3D Cauchy-Schwarz norm-perturbation transfer lemma (whenever
+    total discrepancy ||E - E_harm(phi)||_2 <= 5 V/m, ||E||_2 <= 150 V/m) and
+    establishes no uniform analytic PDE-to-harmonic error bound (empirical OOS
+    OAR operator error is 0.2213% on 2.5-deg-aligned half-steps and 0.5654% at
+    off-grid +18.75 deg; refined 48x144 mesh shifts individual probe vectors by
+    up to 7.8 V/m and target RMS by 0.5-2.5%). Full-atlas empirical audits
+    verify <= 142.32 V/m (17 grid-aligned primary angles) and <= 138.96 V/m
+    (refined 48x144 mesh at 0 and +/-20 deg) at all 129 exterior IC voxel
+    centers; sub-voxel offsets inside near-lead 1 mm IC voxels can exceed
+    150 V/m (up to 458.7 V/m on a 9x9x9 grid). (4) Certificate soundness and
+    legacy declaration naming: Theorem 2 proves weak-duality certificate
+    soundness only (no converse or strong duality). In Theorem 7, despite the
+    legacy identifier global_optimality_and_strict_directional_separation, all
+    omnidirectional and directional ceilings are universal upper bounds proved
+    at phi = 0 only via scaled integer Cholesky-plus-diagonal-dominance dual
+    certificates (checking diagonal dominance of S^2 W - R^T R with S = 1000
+    in Nat/SNat arithmetic); attainment of the ceilings / global optimality is
+    not claimed or proved in Lean. (5) On malpositioned placement P4 (-2.6 mm
+    shift), IC probe index 6 lies inside the 0.68 mm shaft and appears as a
+    zero row in lOarP4Int, strictly relaxing FeasibleP4 so infeasibility over
+    the remaining 13 exterior OAR probes is strictly stronger.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "claude-opus-5-6 (three independent read-only pre-submission blind hostile audits, culminating in RC3 sign-off with 0 blockers and 0 major findings; not external human peer review)"
+    - "gpt-6.3 (high-effort; two independent cross-family read-only pre-submission blind hostile audits, culminating in RC4 sign-off with 0 blockers and 0 major findings; not external human peer review)"
+  notes: >-
+    No external human mathematical or clinical peer review was completed prior
+    to submission. Anders Houlberg directed the project, reviewed theorem
+    statements, provenance metadata, and release artifacts, and approved
+    publication. Pre-submission verification on the frozen Lean 4.36.0 sources
+    passed all 8 gates (verify_rc4, 242 s clean build): manifest/hygiene/
+    dataset-fidelity/v0.4-schema checks, lake --wfail build Solution (0
+    warnings), 605-declaration axiom and 0-Float audit across 18 modules,
+    leanchecker --fresh -v Solution, leanexport + nanoda_bin (29,088 decls) +
+    con-ron --verified --jobs=2 (27,568 decls, 1,499 MB RSS), a local
+    unsandboxed lake comparator check, and 12/12 tamper tests, alongside
+    dual-family blind audits by claude-opus-5-6 and gpt-6.3. All
+    20/20 Lean source files plus LICENSE, comparator.json, lakefile.toml,
+    lake-manifest.json, and lean-toolchain in this v1.0.0 release are 100%
+    SHA-256 byte-identical to audited RC4. Palomar's own Linux x86_64 bwrap
+    mechanical verification and automated editorial review run prior to
+    registration and are separate from pre-submission review.
+
+alignment:
+  namespace: "DystoniaDBS"
+  statements:
+    - source: "Theorem 1 (Stereographic Half-Angle & Degree-8 Bernstein Engine): exact rational cos/sin identities for 2 arctan s and 4 arctan s, |phi| <= pi/9 => |tan(phi/2)| <= 9/50 and phi = 2 arctan(tan(phi/2)), quartic rational fieldComp formula over (1 + s^2)^2, Bernstein basis nonnegativity/partition of unity, and degree-8 power-to-Bernstein positivity on [-9/50, 9/50]"
+      lean: "DystoniaDBS.stereographic_harmonic_and_bernstein_engine"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 2 (Non-Convex QCQP Certificate Soundness & 3D Perturbation Transfer): soundness of dimension-generic QCQP weak-duality upper-bound and infeasibility certificates (assuming lam >= 0 and PSD dual matrix; no converse or strong duality), plus 3D Cauchy-Schwarz conditional norm-perturbation transfer ||v_0||_2 <= Esafe and ||v - v_0||_2 <= delta => ||v||_2 <= Eavoid for Esafe + delta <= Eavoid"
+      lean: "DystoniaDBS.sdp_dual_and_perturbation_engine"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 3 (Idealized Cylindrical Contact Areas, Fixed Charge-Density Proxy & Monopolar Balance): idealized cylindrical area lower bounds for Medtronic SenSight B33005 (> 0.06408 cm^2 rings, > 0.01602 cm^2 segments), FeasibleHardware => ShannonSafe (benchmark-stipulated fixed 30 uC/cm^2/phase surface-averaged proxy at 120 us, not the charge-dependent Shannon curve), hardware feasibility of uRobCerv/uRobGen/uRobSeg, and monopolar case return-current balance (41/100, 99/100, 96/100 mA)"
+      lean: "DystoniaDBS.shannon_charge_density_and_hardware_safety"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 4 (Cervical GPi Continuous-Rotation Harmonic-Surrogate Certification): under the idealized K=2 harmonic surrogate on the 14 discrete OAR probe and 6 cervical target indices, for all |phi| <= pi/9, uRobCerv satisfies FeasibleOAR phi 145 (squared probe fields <= 145^2), cervTargetAvgSq phi uRobCerv >= 310^2, conditional 5 V/m total-discrepancy transfer to 150^2 at every probe, FeasibleHardware, and ShannonSafe"
+      lean: "DystoniaDBS.cervical_gpi_continuous_rotation_certified"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 5 (Generalized GPi Continuous-Rotation Harmonic-Surrogate Certification): under the idealized K=2 harmonic surrogate on the 14 discrete OAR probe and 6 generalized target indices, for all |phi| <= pi/9, uRobGen satisfies FeasibleOAR phi 145, genTargetAvgSq phi uRobGen >= 744^2, conditional 5 V/m total-discrepancy transfer to 150^2 at every probe, FeasibleHardware, and ShannonSafe"
+      lean: "DystoniaDBS.generalized_gpi_continuous_rotation_certified"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 6 (Segmental Joint Continuous-Rotation Harmonic-Surrogate Certification & Nominal Failure Witness): under the idealized K=2 harmonic surrogate on the 14 discrete OAR probe and 12 segmental target indices, for all |phi| <= pi/9, uRobSeg satisfies FeasibleOAR phi 145, segTargetAvgSq phi uRobSeg >= 537^2, conditional 5 V/m transfer, FeasibleHardware, and ShannonSafe; whereas uNomSeg satisfies FeasibleHardware and FeasibleOAR 0 150 yet exceeds 286^2 (V/m)^2 at OAR probe index 3 at phi = -2 arctan(176/1000) in [-pi/9, pi/9]"
+      lean: "DystoniaDBS.segmental_joint_continuous_rotation_certified"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 7 (Certified Upper-Bound Ceilings at phi = 0 & Strict Directional Separation): scaled integer Cholesky-plus-diagonal-dominance dual certificates bound mean squared target fields over all feasible nominal omnidirectional vectors by <= 282330000/10000 (cervical), <= 403650000/10000 (generalized), and <= 332775000/10000 (segmental) (V/m)^2—strictly below uRobCerv/uRobGen/uRobSeg for every |phi| <= pi/9—and bound all feasible nominal directional vectors by <= 3002640352/10000, 14018958376/10000, and 7931432264/10000 (V/m)^2 (upper-bound ceilings only; attainment and global optimality are not proved in Lean despite the legacy declaration name)"
+      lean: "DystoniaDBS.global_optimality_and_strict_directional_separation"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 8 (Malpositioned Lead P4 Infeasibility Certificate): under the idealized static linear lead-field arrays for benchmark placement P4, an 8x8 scaled integer Cholesky-plus-diagonal-dominance dual certificate proves every FeasibleP4 150 vector satisfies p4SegTargetAvgSq u <= 13905000/10000 (1390.5 (V/m)^2, derived spatial RMS <= 37.29 V/m), excluding any feasible vector reaching 38^2 or 150^2 (V/m)^2"
+      lean: "DystoniaDBS.malpositioned_lead_infeasibility_certified"
+      module: "Solution"
+      status: "proved"

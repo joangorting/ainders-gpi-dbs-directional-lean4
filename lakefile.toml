@@ -1,0 +1,28 @@
+name = "dystonia_gpi_dbs_dyt1"
+version = "0.1.0"
+description = "Machine-checked Lean 4.36.0 continuous-rotation OAR, Shannon charge-density, SDP global ceiling, and malposition infeasibility certificates for directional GPi-DBS in dystonia"
+license = "MIT"
+keywords = ["math", "deep-brain-stimulation", "dystonia", "gpi", "bernstein", "sdp", "formal-verification"]
+defaultTargets = ["DystoniaDBS", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "DystoniaDBS"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

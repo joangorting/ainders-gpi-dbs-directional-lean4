@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DystoniaDBS.stereographic_harmonic_and_bernstein_engine",
+    "DystoniaDBS.sdp_dual_and_perturbation_engine",
+    "DystoniaDBS.shannon_charge_density_and_hardware_safety",
+    "DystoniaDBS.cervical_gpi_continuous_rotation_certified",
+    "DystoniaDBS.generalized_gpi_continuous_rotation_certified",
+    "DystoniaDBS.segmental_joint_continuous_rotation_certified",
+    "DystoniaDBS.global_optimality_and_strict_directional_separation",
+    "DystoniaDBS.malpositioned_lead_infeasibility_certified"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
