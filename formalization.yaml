@@ -95,8 +95,8 @@ sources:
     author_endorsement: "participated"
     note: >-
       Original formalization first presented in this repository alongside the
-      author's companion v1.0.0 technical paper (dyt1_gpi_dbs_directional_lean4.pdf),
-      distributed in the v1.0.0 release archive; relationship is set to "other"
+      author's companion v1.0.1 technical paper (dyt1_gpi_dbs_directional_lean4.pdf),
+      distributed in the v1.0.1 release archive; relationship is set to "other"
       per Palomar original-proof metadata rules because the formalization and
       companion paper co-originate the eight theorems in Challenge.lean and Solution.lean.
   - title: "Optimal deep brain stimulation sites and networks for cervical vs. generalized dystonia"
@@ -404,8 +404,10 @@ fidelity:
     in Nat/SNat arithmetic); attainment of the ceilings / global optimality is
     not claimed or proved in Lean. (5) On malpositioned placement P4 (-2.6 mm
     shift), IC probe index 6 lies inside the 0.68 mm shaft and appears as a
-    zero row in lOarP4Int, strictly relaxing FeasibleP4 so infeasibility over
-    the remaining 13 exterior OAR probes is strictly stronger.
+    zero row in lOarP4Int, so its constraint is satisfied by every current
+    vector; the certificate uses the 13 effective exterior-probe constraints
+    and leaves the feasible set unchanged, giving the same infeasibility
+    result with or without the zero row of probe 6.
 
 review:
   status: "agent-reviewed"
@@ -425,7 +427,7 @@ review:
     unsandboxed lake comparator check, and 12/12 tamper tests, alongside
     dual-family blind audits by claude-opus-5-6 and gpt-6.3. All
     20/20 Lean source files plus LICENSE, comparator.json, lakefile.toml,
-    lake-manifest.json, and lean-toolchain in this v1.0.0 release are 100%
+    lake-manifest.json, and lean-toolchain in this v1.0.1 release are 100%
     SHA-256 byte-identical to audited RC4. Palomar's own Linux x86_64 bwrap
     mechanical verification and automated editorial review run prior to
     registration and are separate from pre-submission review.
